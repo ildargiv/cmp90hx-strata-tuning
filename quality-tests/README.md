@@ -19,11 +19,18 @@ These are **quality/capability tests** (PASS / PARTIAL / FAIL). They are separat
 2. **Pick tests** from [ai-model-tests](https://github.com/ildargiv/ai-model-tests) (start with 3-5 easy ones: `IF-001`, `REASON-001`, `SVG-001`, `GAME-001`).
 3. **Run the prompt exactly as written** and save the raw output/artifact.
 4. **Score it** by the checklist in the test file (`PASS` / `PARTIAL` / `FAIL`).
-5. **Publish your result** in this repo:
-   - Preferred: open a Pull Request adding your run folder.
-   - Alternative: open an Issue with your `run.md` and artifacts/screenshots.
+5. **Publish your result**:
+   - **This GPU journal (best for this card):** open a Pull Request adding your run folder here, or open an Issue with your `run.md` + artifacts.
+   - **Main test repo (any GPU/CPU/Mac):** publish in [ai-model-tests/results](https://github.com/ildargiv/ai-model-tests/tree/master/results) using the same model/quant/run structure (grouped by GPU).
 
-Your result is useful even if it fails. Failed/partial runs help others choose models and quants for this GPU.
+Your result is useful even if it fails. Failed/partial runs help others choose models and quants.
+
+## Popular models to test (suggestions)
+- Small: `llama-3.2-3b` (Q4_K_M), `qwen2.5-7b-instruct` (Q4_K_M)
+- Mid: `qwen3.5-27b` (Q4_K_M / IQ3_XXS), `gemma-3-27b` (Q4_K_M)
+- Large/MoE: `qwen3.8-flash-next` (IQ3_XXS / UD-Q4_K_XL), `deepseek-v4.1-flash` (IQ2_XXS)
+
+Pick any model/quant you actually use — this list is only a starting point.
 
 ## Result hierarchy (models + quants)
 
