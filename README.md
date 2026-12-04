@@ -356,5 +356,15 @@ Configs: `scripts/strata-iq3_xxs-10gb.json`, restart helper `scripts/restart-cmp
 
 The unlock itself is a separate, external step — see `docs/CMP-UNLOCK.md`.
 
+## Quality tests (model capability)
+
+Want to see how different models/quants behave on this GPU beyond tok/s?
+Run reproducible smoke tests from [ai-model-tests](https://github.com/ildargiv/ai-model-tests) and publish your result.
+
+- Tests & scoring: https://ildargiv.github.io/ai-model-tests/
+- Where to put results in this repo: [quality-tests/](quality-tests/)
+- How to submit: open a PR with your run folder (or an Issue with 
+un.md + artifacts)
+
 ## License
 Text and measurements are MIT (see the 3060 repo for the full text). Raw data stays in `results/raw/`.

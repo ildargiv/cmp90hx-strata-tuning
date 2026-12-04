@@ -1,12 +1,31 @@
-﻿# Quality test results
+﻿# Quality test results (model capability smoke tests)
 
-This folder stores results of qualitative smoke tests from [ai-model-tests](https://github.com/ildargiv/ai-model-tests).
+Want to test an AI model on this GPU and compare it with others? You can run the same tests we use and publish your result here.
 
-These are **capability/quality checks** (SVG, games, coding, instruction following, tool-use, Blender, agentic tasks). They are **not** performance benchmarks and must not be mixed with tok/s or TTFT anchor numbers.
+## Where the tests come from
 
-## Hierarchy
+All test prompts and scoring checklists are in the public test suite:
 
-Results are organized by **model** and **quant** (and then by run):
+**[ildargiv/ai-model-tests](https://github.com/ildargiv/ai-model-tests)**  
+Site: https://ildargiv.github.io/ai-model-tests/
+
+The suite includes 28 reproducible smoke tests: SVG, mini-games, single-file apps, instruction following, extraction, code repair, reasoning, tool-call discipline, Blender scripts, and agentic LightCraft/City3D tasks.
+
+These are **quality/capability tests** (PASS / PARTIAL / FAIL). They are separate from performance numbers (tok/s, TTFT).
+
+## How to run and publish your result
+
+1. **Pick a model + quant** you want to test (example: `qwen3.8-flash-next` / `iq3_xxs`).
+2. **Pick tests** from [ai-model-tests](https://github.com/ildargiv/ai-model-tests) (start with 3-5 easy ones: `IF-001`, `REASON-001`, `SVG-001`, `GAME-001`).
+3. **Run the prompt exactly as written** and save the raw output/artifact.
+4. **Score it** by the checklist in the test file (`PASS` / `PARTIAL` / `FAIL`).
+5. **Publish your result** in this repo:
+   - Preferred: open a Pull Request adding your run folder.
+   - Alternative: open an Issue with your `run.md` and artifacts/screenshots.
+
+Your result is useful even if it fails. Failed/partial runs help others choose models and quants for this GPU.
+
+## Result hierarchy (models + quants)
 
 ```text
 quality-tests/
@@ -22,10 +41,9 @@ quality-tests/
 
 ### Naming rules
 
-- `<model-slug>`: lowercase, short, stable. Examples: `qwen3.8-flash-next`, `deepseek-v4.1-flash`, `qwen3.5-27b`.
-- `<quant-slug>`: lowercase quant/format name. Examples: `iq3_xxs`, `iq2_xxs`, `ud-q4_k_xl`, `q4_k_m`, `fp16`.
-- `<engine-or-runtime>`: engine/build used for the run. Examples: `strata-0.1.60`, `basalt-v0.6.0-v100.1`, `llama-cpp-b1234`.
-- Run folder time is local or UTC, but be consistent inside the run and write it in `run.md`.
+- `<model-slug>`: lowercase, stable. Examples: `qwen3.8-flash-next`, `deepseek-v4.1-flash`, `qwen3.5-27b`.
+- `<quant-slug>`: quant/format. Examples: `iq3_xxs`, `iq2_xxs`, `ud-q4_k_xl`, `q4_k_m`, `fp16`.
+- `<engine-or-runtime>`: engine/build used. Examples: `strata-0.1.60`, `basalt-v0.6.0-v100.1`, `llama-cpp-b1234`.
 
 Example:
 
@@ -40,15 +58,7 @@ results/
           if-001/output.json
 ```
 
-## What to save
-
-Minimum:
-- `run.md` (metadata + results table)
-
-Recommended:
-- `artifacts/<test-id>/` with raw output and produced files (svg/png/html/json/py/blend/log)
-
-## run.md template
+## `run.md` template
 
 ```md
 # Quality test run
@@ -62,7 +72,7 @@ Recommended:
 - Context:
 - Settings (temp, top_p, top_k, seed, max_tokens):
 - Test suite: ai-model-tests (commit/version):
-- Tester:
+- Tester (GitHub):
 
 ## Results
 
@@ -79,6 +89,7 @@ Recommended:
 ## Rules
 
 - Do not invent scores or outcomes.
-- A failed test is a valid result; record it.
+- A failed test is a valid result; record it as-is.
 - Keep prompts/artifacts reproducible where possible.
-- If a test prompt was changed, record the change (prefer using the canonical test ID/prompt from ai-model-tests).
+- If you changed a test prompt, write exactly what changed (prefer canonical prompts from ai-model-tests).
+- Do not mix quality results with performance anchors (tok/s, TTFT).
