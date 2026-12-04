@@ -21,7 +21,7 @@ These are **quality/capability tests** (PASS / PARTIAL / FAIL). They are separat
 4. **Score it** by the checklist in the test file (`PASS` / `PARTIAL` / `FAIL`).
 5. **Publish your result**:
    - **This GPU journal (best for this card):** open a Pull Request adding your run folder here, or open an Issue with your `run.md` + artifacts.
-   - **Main test repo (any GPU/CPU/Mac):** publish in [ai-model-tests/results](https://github.com/ildargiv/ai-model-tests/tree/master/results) using the same model/quant/run structure (grouped by GPU).
+   - **Main test repo (any GPU/CPU/Mac):** publish in [ai-model-tests/results](https://github.com/ildargiv/ai-model-tests/tree/master/results) using the same model/quant/reasoning/run structure (grouped by GPU).
 
 Your result is useful even if it fails. Failed/partial runs help others choose models and quants.
 
@@ -32,7 +32,7 @@ Your result is useful even if it fails. Failed/partial runs help others choose m
 
 Pick any model/quant you actually use — this list is only a starting point.
 
-## Result hierarchy (models + quants)
+## Result hierarchy (models + quants + reasoning level)
 
 ```text
 quality-tests/
@@ -40,16 +40,18 @@ quality-tests/
   results/
     <model-slug>/
       <quant-slug>/
-        <YYYY-MM-DD_HHMM>_<engine-or-runtime>/
-          run.md
-          artifacts/
-            <test-id-lowercase>/...
+        <reasoning-slug>/
+          <YYYY-MM-DD_HHMM>_<engine-or-runtime>/
+            run.md
+            artifacts/
+              <test-id-lowercase>/...
 ```
 
 ### Naming rules
 
 - `<model-slug>`: lowercase, stable. Examples: `qwen3.8-flash-next`, `deepseek-v4.1-flash`, `qwen3.5-27b`.
 - `<quant-slug>`: quant/format. Examples: `iq3_xxs`, `iq2_xxs`, `ud-q4_k_xl`, `q4_k_m`, `fp16`.
+- `<reasoning-slug>`: reasoning/thinking level. Examples: `default` (no thinking mode), `no-think`, `think-low`, `think-medium`, `think-high`, `reasoning-on`.
 - `<engine-or-runtime>`: engine/build used. Examples: `strata-0.1.60`, `basalt-v0.6.0-v100.1`, `llama-cpp-b1234`.
 
 Example:
@@ -58,11 +60,12 @@ Example:
 results/
   qwen3.8-flash-next/
     iq3_xxs/
-      2026-12-05_1430_strata-0.1.60/
-        run.md
-        artifacts/
-          svg-001/output.svg
-          if-001/output.json
+      think-high/
+        2026-12-05_1430_strata-0.1.60/
+          run.md
+          artifacts/
+            svg-001/output.svg
+            if-001/output.json
 ```
 
 ## `run.md` template
@@ -75,9 +78,10 @@ results/
 - GPU/HW:
 - Model:
 - Quant:
+- Reasoning level: (default / no-think / think-low / think-medium / think-high / reasoning budget)
 - Engine/runtime:
 - Context:
-- Settings (temp, top_p, top_k, seed, max_tokens):
+- Settings (temp, top_p, top_k, seed, max_tokens, reasoning_budget):
 - Test suite: ai-model-tests (commit/version):
 - Tester (GitHub):
 

@@ -5,9 +5,10 @@
 - GPU/HW: <gpu/host>
 - Model: <model>
 - Quant: <quant>
+- Reasoning level: default
 - Engine/runtime: <engine>
 - Context:
-- Settings (temp, top_p, top_k, seed, max_tokens):
+- Settings (temp, top_p, top_k, seed, max_tokens, reasoning_budget):
 - Test suite: ai-model-tests (commit/version):
 - Tester:
 
@@ -20,3 +21,4 @@
 ## Notes
 - Failures / anomalies:
 - Follow-up:
+
